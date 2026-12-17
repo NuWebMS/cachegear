@@ -129,6 +129,32 @@
   }
   .btn:hover { background: var(--accent-dark); }
 
+  /* Printable bundle (own shop) */
+  .bundle { padding: 2.5rem 0 0; }
+  .bundle .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .bundle h2 { margin: 0 0 .6rem; font-size: 1.3rem; }
+  .bundle p { margin: 0 0 1.1rem; max-width: 68ch; }
+  .btn-outline {
+    display: inline-block;
+    background: #ffffff;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    padding: .7rem 1.15rem;
+    border-radius: 6px;
+    min-height: 44px;
+  }
+  .btn-outline:hover { background: var(--accent); color: #ffffff; }
+  .btn-outline:focus-visible { outline: 3px solid #1e293b; outline-offset: 3px; }
+  footer a { color: #ffffff; }
+
   /* Footer */
   footer {
     margin-top: 3.5rem;
@@ -338,6 +364,17 @@
     </div>
   </section>
 
+  <!-- OWN SHOP (not an affiliate link) -->
+  <section class="bundle" aria-labelledby="bundle-title">
+    <div class="wrap">
+      <div class="panel">
+        <h2 id="bundle-title">Get the matching printable logs</h2>
+        <p>The container logs, labels, and field trackers this checklist is built around are available as a printable bundle in my Etsy shop. They print on standard US Letter paper and are sized to fit the containers listed above.</p>
+        <a class="btn-outline" href="https://www.etsy.com/listing/4642360665/outdoor-treasure-hunt-printable-bundle" target="_blank" rel="noopener noreferrer">View the printable bundle on Etsy</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -352,6 +389,8 @@
         <p>This site does not use analytics, advertising cookies, or tracking scripts of its own, and it does not collect personal information through forms. Like most websites, our hosting provider keeps standard server logs (such as IP address, browser type, and pages requested) for security and performance. Links to Amazon leave this site; Amazon may set its own cookies and has its own privacy policy, which applies once you click through.</p>
       </div>
     </div>
+    <h2>Contact</h2>
+    <p>Questions or corrections? Email <a href="mailto:info@nuwebms.com">info@nuwebms.com</a>.</p>
     <p class="copy">&copy; 2026 NuWeb Marketing Services, LLC</p>
   </div>
 </footer>
