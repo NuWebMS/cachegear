@@ -205,7 +205,7 @@
   figure.diagram { margin: 1.5rem 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
   figure.diagram svg { display: block; width: 100%; height: auto; }
   figure.diagram figcaption { margin-top: .6rem; font-size: .9rem; color: var(--muted); }
-  .callout { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.25rem; margin: 2.2rem 0 1.5rem; max-width: 70ch; }
+  .callout { background: #f6f9f5; border: 0; border-left: 4px solid #2d5a27; border-radius: 12px; padding: 1.5rem; margin: 2.2rem 0 1.5rem; max-width: 70ch; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
   .callout h2 { margin: 0 0 .4rem !important; font-size: 1.1rem !important; }
   .callout p { margin: 0 0 .5rem; font-size: .98rem; }
   .callout p:last-child { margin-bottom: 0; }
@@ -218,6 +218,16 @@
   .pager .next { text-align: right; }
   .pager .spacer { display: none; }
   @media (min-width: 620px) { .pager .spacer { display: block; } }
+
+  /* Callout buttons: stacked full-width on mobile, side by side from 640px */
+  .btn-row { display: flex; flex-direction: column; gap: .75rem; margin-top: 1.1rem; }
+  @media (min-width: 640px) { .btn-row { flex-direction: row; } }
+  .cta { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1.25rem; border-radius: 8px; font-weight: 600; text-decoration: none; min-height: 44px; line-height: 1.3; text-align: center; transition: background .15s ease; }
+  .cta svg { width: 18px; height: 18px; flex: none; }
+  .cta-primary { background: #2d5a27; color: #ffffff; border: 2px solid #2d5a27; }
+  .cta-primary:hover { background: #23471f; border-color: #23471f; }
+  .cta-secondary { background: #ffffff; color: #2d5a27; border: 2px solid #2d5a27; }
+  .cta-secondary:hover { background: #f0fdf4; }
   /* Guides index */
   .guide-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; padding: 2rem 0 .5rem; }
   @media (min-width: 680px) { .guide-grid { grid-template-columns: repeat(2, 1fr); } }
