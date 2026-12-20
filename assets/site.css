@@ -219,11 +219,11 @@
   .pager .spacer { display: none; }
   @media (min-width: 620px) { .pager .spacer { display: block; } }
 
-  /* Callout buttons: stacked full-width on mobile, side by side from 640px */
-  .btn-row { display: flex; flex-direction: column; gap: .75rem; margin-top: 1.1rem; }
-  @media (min-width: 640px) { .btn-row { flex-direction: row; } }
-  .cta { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1.25rem; border-radius: 8px; font-weight: 600; text-decoration: none; min-height: 44px; line-height: 1.3; text-align: center; transition: background .15s ease; }
-  .cta svg { width: 18px; height: 18px; flex: none; }
+  /* Callout buttons: one line each; side by side when they fit, otherwise stacked full-width */
+  .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.1rem; }
+  .cta { flex: 1 1 18.5rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none; min-height: 48px; line-height: 1.2; text-align: center; transition: background .15s ease; }
+  @media (max-width: 420px) { .callout { padding: 1.25rem 1rem; } .cta { padding: .75rem .6rem; font-size: .95rem; } }
+  .cta svg { width: 18px; height: 18px; flex: none; display: block; }
   .cta-primary { background: #2d5a27; color: #ffffff; border: 2px solid #2d5a27; }
   .cta-primary:hover { background: #23471f; border-color: #23471f; }
   .cta-secondary { background: #ffffff; color: #2d5a27; border: 2px solid #2d5a27; }
