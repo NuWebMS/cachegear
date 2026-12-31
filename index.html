@@ -391,7 +391,272 @@
       </div>
     </div>
   </section>
+<!-- ============================================================
+     FAMILY CAMPOUT CALLOUT + GEAR STRIP
+     Paste the <style> block once (inside your existing <style>,
+     or just before this section) and the <section> where you want
+     it to appear. All class names start with .nw-campout- so they
+     will not clash with existing styles.
+     ============================================================ -->
 
+<style>
+  .nw-campout {
+    --nw-forest: #2d4a36;
+    --nw-forest-dark: #1f3626;
+    --nw-sage: #c8d3c5;
+    --nw-sage-light: #e6ebe4;
+    --nw-cream: #faf7ef;
+    --nw-ink: #1e293b;
+    --nw-muted: #4b5a50;
+    padding: 2.5rem 0 0;
+    color: var(--nw-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .nw-campout *, .nw-campout *::before, .nw-campout *::after { box-sizing: border-box; }
+  .nw-campout-inner { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Featured card */
+  .nw-campout-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--nw-cream);
+    border: 2px solid var(--nw-forest);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .nw-campout-media {
+    background: var(--nw-sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+  .nw-campout-media img {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 3px solid #ffffff;
+    background: #ffffff;
+  }
+  .nw-campout-body { padding: 1.5rem; }
+  .nw-campout-tag {
+    display: inline-block;
+    margin: 0 0 .6rem;
+    padding: .2rem .65rem;
+    background: var(--nw-forest);
+    color: #ffffff;
+    font-size: .85rem;
+    font-weight: 600;
+    border-radius: 999px;
+  }
+  .nw-campout-title {
+    margin: 0 0 .3rem;
+    font-size: clamp(1.3rem, 4vw, 1.65rem);
+    line-height: 1.2;
+    color: var(--nw-forest);
+  }
+  .nw-campout-format {
+    margin: 0 0 .9rem;
+    font-weight: 600;
+    color: var(--nw-muted);
+    font-size: .98rem;
+  }
+  .nw-campout-desc { margin: 0 0 1rem; max-width: 60ch; }
+  .nw-campout-list {
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .35rem 1.5rem;
+    font-size: .98rem;
+  }
+  .nw-campout-list li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .nw-campout-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .42em;
+    width: .85rem;
+    height: .85rem;
+    border: 2px solid var(--nw-forest);
+    border-radius: 3px;
+    background: var(--nw-sage-light);
+  }
+  .nw-campout-btn {
+    display: inline-block;
+    min-height: 48px;
+    padding: .85rem 1.4rem;
+    background: var(--nw-forest);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.02rem;
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: center;
+    transition: background .15s ease;
+  }
+  .nw-campout-btn:hover { background: var(--nw-forest-dark); }
+  .nw-campout-btn:focus-visible,
+  .nw-campout-gear-link:focus-visible {
+    outline: 3px solid var(--nw-ink);
+    outline-offset: 3px;
+  }
+
+  /* Gear strip */
+  .nw-campout-gear {
+    margin-top: 1.1rem;
+    background: var(--nw-sage-light);
+    border: 1px solid var(--nw-sage);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .nw-campout-gear-title {
+    margin: 0 0 .2rem;
+    font-size: 1.1rem;
+    color: var(--nw-forest);
+  }
+  .nw-campout-gear-sub {
+    margin: 0 0 1rem;
+    font-size: .95rem;
+    color: var(--nw-muted);
+  }
+  .nw-campout-gear-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .8rem;
+  }
+  .nw-campout-gear-item {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--nw-sage);
+    border-radius: 8px;
+    padding: .9rem;
+  }
+  .nw-campout-gear-name {
+    margin: 0 0 .25rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .nw-campout-gear-note {
+    margin: 0 0 .8rem;
+    font-size: .9rem;
+    color: var(--nw-muted);
+    flex: 1;
+  }
+  .nw-campout-gear-link {
+    align-self: flex-start;
+    color: var(--nw-forest);
+    font-weight: 700;
+    font-size: .95rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    min-height: 24px;
+  }
+  .nw-campout-gear-link:hover { color: var(--nw-forest-dark); }
+  .nw-campout-fine {
+    margin: .9rem 0 0;
+    font-size: .85rem;
+    color: var(--nw-muted);
+  }
+
+  @media (min-width: 720px) {
+    .nw-campout-card { grid-template-columns: 5fr 7fr; }
+    .nw-campout-media { padding: 1.5rem; }
+    .nw-campout-body { padding: 1.75rem 1.75rem 1.75rem 1.5rem; }
+    .nw-campout-list { grid-template-columns: 1fr 1fr; }
+    .nw-campout-gear-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nw-campout-btn { transition: none; }
+  }
+</style>
+
+<section class="nw-campout" aria-labelledby="nw-campout-title">
+  <div class="nw-campout-inner">
+
+    <article class="nw-campout-card">
+      <div class="nw-campout-media">
+        <!-- SWAP THUMBNAIL: upload your image to the repo (for example campout-thumb.jpg)
+             and replace the src below with "campout-thumb.jpg".
+             The current src is a built-in placeholder so nothing breaks. -->
+        <img
+          src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480' viewBox='0 0 640 480'%3E%3Crect width='640' height='480' fill='%23faf7ef'/%3E%3Cpath d='M120 360 L320 130 L520 360 Z' fill='none' stroke='%232d4a36' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M270 360 L320 280 L370 360' fill='none' stroke='%232d4a36' stroke-width='10' stroke-linejoin='round'/%3E%3Ctext x='320' y='420' text-anchor='middle' font-family='Arial' font-size='26' fill='%234b5a50'%3EAdd product thumbnail%3C/text%3E%3C/svg%3E"
+          alt="Preview of the Family Campout and Kids Scavenger Hunt printable pack"
+          width="640" height="480" loading="lazy">
+      </div>
+
+      <div class="nw-campout-body">
+        <p class="nw-campout-tag">Printable companion</p>
+        <h2 class="nw-campout-title" id="nw-campout-title">Family Campout &amp; Kids Scavenger Hunt Pack (Ages 3&ndash;12)</h2>
+        <p class="nw-campout-format">8-page printable PDF bundle. Instant download on Etsy.</p>
+        <p class="nw-campout-desc">Print the pages on US Letter paper and use them at the campsite. The pack covers daytime and evening activities, with a simpler picture hunt for the youngest kids.</p>
+
+        <ul class="nw-campout-list">
+          <li>Parent Guide &amp; Setup</li>
+          <li>Daytime Nature Scavenger Hunt</li>
+          <li>Little Explorer Picture Hunt (ages 3&ndash;6)</li>
+          <li>Dusk &amp; Flashlight Scavenger Hunt</li>
+          <li>Campsite Bingo (2 boards)</li>
+          <li>My Campout Field Log</li>
+          <li>Trail Treasure Clue Cards (6 clues)</li>
+          <li>Junior Campout Explorer Certificate</li>
+        </ul>
+
+        <a class="nw-campout-btn"
+           href="https://nuwebms.etsy.com/listing/4647863508/family-campout-scavenger-hunt-printable"
+           target="_blank" rel="noopener noreferrer">Get the Printable Pack on Etsy</a>
+      </div>
+    </article>
+
+    <!-- Recommended gear strip.
+         Links are Amazon search URLs so they work today. After Associates approval,
+         add &tag=yourtag-20 to each href. -->
+    <aside class="nw-campout-gear" aria-labelledby="nw-campout-gear-title">
+      <h3 class="nw-campout-gear-title" id="nw-campout-gear-title">Recommended Campout Kit Gear</h3>
+      <p class="nw-campout-gear-sub">Supplies that pair with the printable pack.</p>
+
+      <div class="nw-campout-gear-grid">
+        <div class="nw-campout-gear-item">
+          <p class="nw-campout-gear-name">Clear Dry-Erase Sleeves</p>
+          <p class="nw-campout-gear-note">Slide a page in, mark it with a dry-erase marker, then wipe it clean for the next hunt.</p>
+          <a class="nw-campout-gear-link" href="https://www.amazon.com/s?k=clear+dry+erase+pockets+sleeves+letter+size" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
+        </div>
+
+        <div class="nw-campout-gear-item">
+          <p class="nw-campout-gear-name">Kids' Headlamps &amp; Flashlights</p>
+          <p class="nw-campout-gear-note">Needed for the dusk hunt. Hands-free headlamps are easier for younger kids.</p>
+          <a class="nw-campout-gear-link" href="https://www.amazon.com/s?k=kids+headlamp+flashlight+camping" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
+        </div>
+
+        <div class="nw-campout-gear-item">
+          <p class="nw-campout-gear-name">Mini Clipboards</p>
+          <p class="nw-campout-gear-note">Gives kids a hard surface to write on and keeps pages from blowing away.</p>
+          <a class="nw-campout-gear-link" href="https://www.amazon.com/s?k=mini+clipboards+kids" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
+        </div>
+
+        <div class="nw-campout-gear-item">
+          <p class="nw-campout-gear-name">Dry-Erase Markers &amp; Pencils</p>
+          <p class="nw-campout-gear-note">Fine-tip markers for the sleeves, plus pencils for the field log and bingo boards.</p>
+          <a class="nw-campout-gear-link" href="https://www.amazon.com/s?k=dry+erase+markers+fine+tip+kids" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
+        </div>
+      </div>
+
+      <p class="nw-campout-fine">Amazon links may become affiliate links. See the disclosure at the top of this page.</p>
+    </aside>
+
+  </div>
+</section>
 </main>
 
 <footer>
