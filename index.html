@@ -381,16 +381,167 @@
     </div>
   </section>
 
-  <!-- OWN SHOP (not an affiliate link) -->
-  <section class="bundle" aria-labelledby="bundle-title">
-    <div class="wrap">
-      <div class="panel">
-        <h2 id="bundle-title">Get the matching printable logs</h2>
-        <p>The container logs, labels, and field trackers this checklist is built around are available as a printable bundle in my Etsy shop. They print on standard US Letter paper and are sized to fit the containers listed above.</p>
-        <a class="btn-outline" href="https://nuwebms.etsy.com/listing/4642360665/outdoor-treasure-hunt-printable-bundle" target="_blank" rel="noopener noreferrer">View the printable bundle on Etsy</a>
+<!-- ============================================================
+     FLAGSHIP BUNDLE CARD (.nw-bundle-*)
+     Paste this whole file's contents directly under the
+     "Printable Packs" heading, ABOVE the Family Campout card.
+     Thumbnail: upload bundle-thumb.jpg to the assets folder.
+     ============================================================ -->
+
+<style>
+  .nw-bundle {
+    --nw-forest: #2d4a36;
+    --nw-forest-dark: #1f3626;
+    --nw-sage: #c8d3c5;
+    --nw-sage-light: #e6ebe4;
+    --nw-cream: #faf7ef;
+    --nw-ink: #1e293b;
+    --nw-muted: #4b5a50;
+    padding: 2.5rem 0 0;
+    color: var(--nw-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .nw-bundle *, .nw-bundle *::before, .nw-bundle *::after { box-sizing: border-box; }
+  .nw-bundle-inner { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+
+  .nw-bundle-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--nw-cream);
+    border: 2px solid var(--nw-forest);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .nw-bundle-media {
+    background: var(--nw-sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+  /* Portrait thumbnail (4:5) so the title text on the image is not cropped */
+  .nw-bundle-media img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 3px solid #ffffff;
+    background: #ffffff;
+  }
+  .nw-bundle-body { padding: 1.5rem; }
+  .nw-bundle-tag {
+    display: inline-block;
+    margin: 0 0 .6rem;
+    padding: .2rem .65rem;
+    background: var(--nw-forest);
+    color: #ffffff;
+    font-size: .85rem;
+    font-weight: 600;
+    border-radius: 999px;
+  }
+  .nw-bundle-title {
+    margin: 0 0 .3rem;
+    font-size: clamp(1.3rem, 4vw, 1.65rem);
+    line-height: 1.2;
+    color: var(--nw-forest);
+  }
+  .nw-bundle-sub {
+    margin: 0 0 .6rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--nw-ink);
+  }
+  .nw-bundle-format {
+    margin: 0 0 .9rem;
+    font-weight: 600;
+    color: var(--nw-muted);
+    font-size: .98rem;
+  }
+  .nw-bundle-desc { margin: 0 0 1rem; max-width: 60ch; }
+  .nw-bundle-list {
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .35rem;
+    font-size: .98rem;
+  }
+  .nw-bundle-list li { position: relative; padding-left: 1.4rem; }
+  .nw-bundle-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .42em;
+    width: .85rem;
+    height: .85rem;
+    border: 2px solid var(--nw-forest);
+    border-radius: 3px;
+    background: var(--nw-sage-light);
+  }
+  .nw-bundle-btn {
+    display: inline-block;
+    min-height: 48px;
+    padding: .85rem 1.4rem;
+    background: var(--nw-forest);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.02rem;
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: center;
+    transition: background .15s ease;
+  }
+  .nw-bundle-btn:hover { background: var(--nw-forest-dark); }
+  .nw-bundle-btn:focus-visible { outline: 3px solid var(--nw-ink); outline-offset: 3px; }
+
+  @media (min-width: 720px) {
+    .nw-bundle-card { grid-template-columns: 5fr 7fr; }
+    .nw-bundle-media { padding: 1.5rem; }
+    .nw-bundle-body { padding: 1.75rem 1.75rem 1.75rem 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nw-bundle-btn { transition: none; }
+  }
+</style>
+
+<section class="nw-bundle" aria-labelledby="nw-bundle-title">
+  <div class="nw-bundle-inner">
+    <article class="nw-bundle-card">
+      <div class="nw-bundle-media">
+        <img
+          src="assets/bundle-thumb.jpg"
+          alt="Preview of the Outdoor and GPS Treasure Hunt Bundle, 11 printable PDFs"
+          width="1000" height="1250" loading="lazy">
       </div>
-    </div>
-  </section>
+
+      <div class="nw-bundle-body">
+        <p class="nw-bundle-tag">Matching printable logs</p>
+        <h2 class="nw-bundle-title" id="nw-bundle-title">Outdoor Treasure Hunt Printable Bundle</h2>
+        <p class="nw-bundle-sub">GPS Logs, Stash Notes &amp; Field Guides</p>
+        <p class="nw-bundle-format">11 printable PDFs in one ZIP file. US Letter. Instant download on Etsy.</p>
+        <p class="nw-bundle-desc">Clean, high-contrast grayscale PDFs designed to save ink while staying easy to read outdoors. This is the log and tracker set the gear checklist above is built around.</p>
+
+        <ul class="nw-bundle-list">
+          <li>Quick-Start Buyer &amp; Printing Guide (printing setup and usage terms)</li>
+          <li>Core Bundle: 7-sheet pack with container labels, mini logbooks, clue sheet, and maintenance tracker</li>
+          <li>Bonus Swag &amp; Micro Sheet</li>
+          <li>Bonus GPS Field Navigation Guide</li>
+          <li>Bonus Container Supply Reference Guide</li>
+          <li>Folder of all 11 individual PDFs (00 through 10)</li>
+        </ul>
+
+        <a class="nw-bundle-btn"
+           href="https://nuwebms.etsy.com/listing/4642360665/outdoor-treasure-hunt-printable-bundle"
+           target="_blank" rel="noopener noreferrer">Get the Printable Bundle on Etsy</a>
+      </div>
+    </article>
+  </div>
+</section>
 <!-- ============================================================
      PRINTABLE PACKS SECTION (2 products)
      1) Family Campout & Kids Scavenger Hunt Pack  (.nw-campout-*)
